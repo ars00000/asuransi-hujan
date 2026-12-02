@@ -67,18 +67,24 @@ def cek_luas_lahan(klaim, batas_luas):
     if klaim ["luas"]> batas_luas:
         return 20, "luas lahan melebih batas wajar"
     return 0, ""
-
+    
 def cek_polis(klaim):
     if not klaim ["polis_aktif"]:
         return 60, "polis tidak aktif"
     return 0, ""
-
+    
+def cek_data_stasiun(klaim):
+    if klaim["hujan"] <= 0 or klaim["hujan"] > 1500:
+        return 30, "Data curah hujan tidak wajar"
+    return 0, ""
+    
 def verifikasi_klaim(klaim, semua_klaim, param):
     hasil_cek = [
         cek_hujan_normal(klaim, param["trigger_bawah"], param["trigger_atas"]),
         cek_pendaftaran_ganda(klaim, semua_klaim),
         cek_luas_lahan(klaim, param["batas_luas"]),
         cek_polis(klaim),
+        cek_data_stasiun(klaim),
     ]
     skor = 0
     alasan = []
